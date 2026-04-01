@@ -1,0 +1,15 @@
+{
+  "name": "blockchain_node",
+  "version": "1.0.0",
+  "main": "networkNode.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node networkNode.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "express": "^5.2.1",
+    "sha256": "^0.2.0",
+    "uuid": "^13.0.0"
+  }
+}
