@@ -30,8 +30,8 @@ SECRET_KEY = os.getenv("SECRET_KEY", "change-me-in-render-env")
 #DEBUG = True
 DEBUG = os.getenv("DEBUG", "0") == "1"
 #ALLOWED_HOSTS = []
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-
+#ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = _csv("ALLOWED_HOSTS") or["localhost","127.0.0.1"]
 _raw_csrf = os.getenv("CSRF_TRUSTED_ORIGINS", "")
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in _raw_csrf.split(",") if o.strip()]
 
