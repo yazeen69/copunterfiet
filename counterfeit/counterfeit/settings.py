@@ -13,6 +13,10 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 from pathlib import Path
 import os
 
+def _csv(name: str)->list[str]:
+    raw = os.getenv(name,"")
+    return[x.strip() for x in raw.split(",") if x.strip()]
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,7 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 #SECRET_KEY = 'django-insecure-3bb97^)u(=@2&+f*b(^bx0of^c6c31q+&+tneyovmu7m5!fx-!'
 SECRET_KEY = 'django-insecure-3bb97^)u(=@2&+f*b(^bx0of^c6c31q+&+tneyovmu7m5!fx-!'
-SECRET_KEY = os.getenv("SECRET_KEY", "change-me-in-render-env")
+SECRET_KEY = os.getenv("SECRET_KEY", SECRET_KEY)
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -31,9 +35,11 @@ SECRET_KEY = os.getenv("SECRET_KEY", "change-me-in-render-env")
 DEBUG = os.getenv("DEBUG", "0") == "1"
 #ALLOWED_HOSTS = []
 #ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-ALLOWED_HOSTS = _csv("ALLOWED_HOSTS") or["localhost","127.0.0.1"]
-_raw_csrf = os.getenv("CSRF_TRUSTED_ORIGINS", "")
-CSRF_TRUSTED_ORIGINS = [o.strip() for o in _raw_csrf.split(",") if o.strip()]
+ALLOWED_HOSTS = _csv("ALLOWED_HOSTS") or["localhost","127.0.0.1", ".onrender.com"]
+#_raw_csrf = os.getenv("CSRF_TRUSTED_ORIGINS", "")
+#CSRF_TRUSTED_ORIGINS = [o.strip() for o in _raw_csrf.split(",") if o.strip()]
+CSRF_TRUSTED_ORIGINS = _csv("CSRF_TRUSTED_ORIGINS")
+
 
 # Application definition
 
